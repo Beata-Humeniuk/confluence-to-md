@@ -2,7 +2,7 @@
   "name": "confluence-to-md",
   "displayName": "Confluence to Markdown",
   "description": "Fetch Confluence pages as Markdown, edit them in a visual editor, and publish them back to Confluence, following links to other pages.",
-  "version": "1.13.1",
+  "version": "1.14.0",
   "publisher": "beatahumeniuk",
   "license": "MIT",
   "author": {
@@ -56,6 +56,11 @@
       {
         "command": "confluenceToMd.pullPage",
         "title": "Pull Page",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceToMd.setToken",
+        "title": "Set Token",
         "category": "Confluence"
       },
       {
@@ -120,7 +125,9 @@
         "confluenceToMd.token": {
           "type": "string",
           "default": "",
-          "description": "API token (Cloud) or Personal Access Token (Server/DC)."
+          "description": "API token (Cloud) or Personal Access Token (Server/DC).",
+          "ignoreSync": true,
+          "deprecationMessage": "Run \"Confluence: Set Token\" instead: it keeps the token in VS Code's secure storage. A token in the user settings is moved there automatically."
         },
         "confluenceToMd.email": {
           "type": "string",

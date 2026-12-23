@@ -74,7 +74,7 @@ const vscodeStub = {
       return true;
     },
     asRelativePath: (target) => target.path.replace(/^\/w\//, ''),
-    getConfiguration: () => ({ get: (key) => ({ token: 'T', email: 'a@b.com', downloadFolder: '/w' })[key] }),
+    getConfiguration: () => ({ get: (key) => ({ token: 'T', email: 'a@b.com', downloadFolder: '/w' })[key], inspect: () => undefined }),
     fs: {
       readFile: async (target) => {
         if (!disk.has(target.path)) throw new Error('EntryNotFound: ' + target.path);

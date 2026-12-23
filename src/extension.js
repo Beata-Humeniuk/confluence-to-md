@@ -10,11 +10,14 @@ const { panels } = require('./core/panels');
 const { tocMacro } = require('./core/tocMacro');
 const { PAGE_DIFF_SCHEME, pageDiffContentProvider } = require('./editor/pageDiff');
 const { registerVisualEditor, openVisualEditorCommand, openMarkdownSourceCommand } = require('./editor/visualEditor');
+const { initCredentials, setTokenCommand } = require('./editor/credentials');
 
 function activate(context) {
+  initCredentials(context);
   context.subscriptions.push(
     vscode.commands.registerCommand('confluenceToMd.fetchPage', fetchPageCommand),
     vscode.commands.registerCommand('confluenceToMd.publishPage', publishPageCommand),
+    vscode.commands.registerCommand('confluenceToMd.setToken', setTokenCommand),
     vscode.commands.registerCommand('confluenceToMd.pullPage', pullPageCommand),
     vscode.commands.registerCommand('confluenceToMd.openPageLink', (target) => openPageLinkCommand(target)),
     vscode.commands.registerCommand('confluenceToMd.openVisualEditor', openVisualEditorCommand),

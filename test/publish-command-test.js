@@ -60,7 +60,7 @@ const vscodeStub = {
   workspace: {
     textDocuments: [],
     asRelativePath: (target) => target.path.replace(/^\/w\//, ''),
-    getConfiguration: () => ({ get: (key) => ({ token: 'T', email: 'a@b.com' })[key] }),
+    getConfiguration: () => ({ get: (key) => ({ token: 'T', email: 'a@b.com' })[key], inspect: () => undefined }),
     fs: {
       readFile: async (target) => {
         if (!disk.has(target.path)) throw new Error('EntryNotFound: ' + target.path);
