@@ -3,7 +3,21 @@
 This file lists user-visible changes to Confluence to Markdown. The project
 follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.14.0] - 2026-12-23
+
+### Added
+
+- **Confluence: Set Token** keeps the Confluence token in VS Code's secure
+  storage instead of the settings. The token field hides what you type.
+
+### Changed
+
+- A token in the user settings (`confluenceToMd.token`) is moved to secure
+  storage and removed from `settings.json`. Settings Sync does not copy the
+  stored token, so set it once on each computer. If the settings were synced
+  or shared before, revoke the old token in Confluence and create a new one.
+- `confluenceToMd.token` is deprecated and no longer synced. A token in
+  workspace settings still works.
 
 ### Fixed
 

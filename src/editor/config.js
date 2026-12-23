@@ -43,6 +43,15 @@ function configuredToken() {
   return token || null;
 }
 
+function userToken() {
+  const found = settings().inspect('token');
+  return String((found && found.globalValue) || '').trim();
+}
+
+async function removeUserToken() {
+  await settings().update('token', undefined, vscode.ConfigurationTarget.Global);
+}
+
 function configuredEmail() {
   return settings().get('email') || '';
 }
@@ -65,6 +74,6 @@ function mermaidVersion() {
 }
 
 module.exports = {
-  downloadFolderUri, askForSubfolder, followLinksEnabled, configuredToken, configuredEmail,
-  imagesMode, appendixHeading, mermaidMacro, mermaidVersion
+  downloadFolderUri, askForSubfolder, followLinksEnabled, configuredToken, userToken, removeUserToken,
+  configuredEmail, imagesMode, appendixHeading, mermaidMacro, mermaidVersion
 };

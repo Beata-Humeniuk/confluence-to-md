@@ -8,18 +8,21 @@ link you provide. No Confluence addresses are built into the code.
 
 ## Setup
 
-Add your credentials in the extension settings:
+Run **Confluence: Set Token** and paste your token:
 
-- **Cloud:** set `confluenceToMd.token` to an
-  [Atlassian API token](https://id.atlassian.com/manage-profile/security/api-tokens)
-  and `confluenceToMd.email` to your Atlassian account e-mail.
-- **Server/Data Center:** set `confluenceToMd.token` to a Personal Access Token
-  from your Confluence profile.
+- **Cloud:** an
+  [Atlassian API token](https://id.atlassian.com/manage-profile/security/api-tokens).
+  Also set `confluenceToMd.email` in the settings to your Atlassian account e-mail.
+- **Server/Data Center:** a Personal Access Token from your Confluence profile.
+
+The token is kept in VS Code's secure storage, encrypted with your system
+keychain. It is not written to `settings.json` and Settings Sync does not copy
+it, so set it once on each computer. To replace it, run the command again; to
+remove it, run the command and leave the field empty.
 
 You do not need to configure an instance address. The extension reads the
 host, context path, and Confluence type from each link, so you can work with
-multiple instances. If no token is set, the extension offers to open the
-settings.
+multiple instances. If no token is set, the extension asks for one.
 
 ## Download pages
 
@@ -94,7 +97,7 @@ documents, conversion details, and round-trip limitations.
 
 | Setting | Default | Purpose |
 |---|---|---|
-| `confluenceToMd.token` | — | Confluence token for all instances. |
+| `confluenceToMd.token` | — | Deprecated, use **Confluence: Set Token**. A token in the user settings is moved to secure storage automatically. One in workspace settings still works and wins over the stored token, but stays in plain text. |
 | `confluenceToMd.email` | — | Atlassian account e-mail. Cloud only. |
 | `confluenceToMd.downloadFolder` | *(empty)* | Save location. Empty uses the active file's folder. |
 | `confluenceToMd.askSubfolder` | `true` | Ask for an optional subfolder when downloading. |
@@ -104,5 +107,4 @@ documents, conversion details, and round-trip limitations.
 | `confluenceToMd.mermaidMacro` | `mermaid-macro` | Macro for ` ```mermaid ` blocks. Empty publishes them as code. See [Mermaid diagrams](docs/PUBLISHING.md#mermaid-diagrams). |
 | `confluenceToMd.mermaidVersion` | `9.2.2` | Mermaid version of the Confluence app. Empty publishes diagrams unchanged. |
 
-The token is stored in VS Code settings, which may be synced or shared.
 Restricted Mode is supported.
